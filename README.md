@@ -48,7 +48,12 @@ Inter + Newsreader (see `site/fonts/`).
 
 ## Site assets (under site/)
 
-Fetched from the ff.bio site at mirror time: homepage + installation docs
-(HTML), site icons (`icon.svg`, `icon-512.png`, `icon-32.png`,
-`apple-touch-icon.png`, `favicon.ico`) and bundled fonts
-(`5f402…woff2` = Newsreader, `83afe…woff2` = Inter, `9433d1…woff2` = Newsreader).
+Fetched from the ff.bio site at mirror time (2026-12-10):
+
+- `site/pages/` — every page of the site as fetched (overview homepage,
+  docs/introduction, docs/installation, docs/theming, docs/motion-and-sound,
+  typeset, components index + 41 component pages, blocks index + blocks/sync-block).
+- `site/icons/` — site icons (`icon.svg`, `icon-512.png`, `icon-32.png`,
+  `apple-touch-icon.png`, `favicon.ico`).
+- `site/fonts/` — site bundled fonts (`5f402…woff2` = Newsreader 16pt,
+  `83afe…woff2` = Inter, `9433d1…woff2` = Newsreader 16pt).
