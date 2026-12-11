@@ -7,8 +7,11 @@ Mirrored from https://www.ff.bio/ui/evangelion (HN id 50842081) on 2026-12-10.
   files plus the site's fetched assets.
 - GitHub mirror: https://github.com/kernelzeroday/evangelion-ui
 
-**License:** MIT (per the site and the in-file headers). No upstream license
-file exists; the copyright holder is not stated.
+**License:** MIT (per the site and the in-file headers). The site ships no
+LICENSE file; the author's handle is `@spaces_sc` (soham — ff.bio), from the
+site footer. The copyright line in `LICENSE` is therefore added from that
+public site info, not DM-confirmed by the author (no browser session available
+for that).
 
 ## Composition (41 components)
 
