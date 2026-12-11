@@ -1,16 +1,31 @@
 # Evangelion UI (EVA-UI)
 
-Downloaded from https://www.ff.bio/ui/evangelion (HN id 50842081) on 2026-12-10.
+Mirrored from https://www.ff.bio/ui/evangelion (HN id 50842081) on 2026-12-10.
 
-MIT licensed (per the site). The upstream publishes no git repository —
-the source is distributed as shadcn registry JSON at https://www.ff.bio/r/.
-This directory is a mirror of those registry files.
+- Upstream publishes **no git repository** — the source is distributed as
+  shadcn registry JSON at https://www.ff.bio/r/. This repo is a mirror of those
+  files plus the site's fetched assets.
+- GitHub mirror: https://github.com/kernelzeroday/evangelion-ui
 
-## Contents
+**License:** MIT (per the site and the in-file headers). No upstream license
+file exists; the copyright holder is not stated.
 
-- `components/evangelion/` — 41 React components (shell, theme, fonts, sfx,
-  styles, sync instruments, charts, post-processing) in plain React 19 + CSS.
-- `components/evangelion/post/` — optional WebGPU bloom/grain pass (needs `vgpu@0.6.0`).
+## Composition (41 components)
+
+- **20 file-backed components** (sources in this tree): alert-flash, area-chart,
+  bar-chart, connectors, countdown (seven-seg.tsx), emergency, emergency-hex,
+  flow, hex-field, level-bars, line-chart, meter, offset-strips, phase-plot,
+  progress, scope, stat-tile, status-plate, system-map, waveform
+- **21 block components** (registry item = `registry:block`, no files; the
+  markup lives on the docs page, deps `@ui-sdk/react@0.1.0-beta.24` +
+  `@ui-sdk/core@0.1.0-beta.24`): accordion, alert, alert-dialog, badge, button,
+  card, checkbox, collapsible, dialog, input, popover, radio,
+  segmented-control, select, slider, switch, table, tabs, toast, toggle-group,
+  tooltip
+- **1 block:** sync-block (components/evangelion/sync/sync-block.tsx)
+- **Base:** EvaShell, theme, fonts, sfx, base/theme stylesheets
+- **Optional post-processing:** components/evangelion/post/* (WebGPU bloom/grain;
+  needs `vgpu@0.6.0`)
 
 ## Usage
 
@@ -24,17 +39,16 @@ Or use the shadcn CLI upstream:
 
 ```sh
 npx shadcn@latest add https://www.ff.bio/r/eva-all.json
-# or just the base:
-npx shadcn@latest add https://www.ff.bio/r/eva-ui.json
 ```
 
 The first npm-specific file is `components/evangelion/fonts.ts` (Next.js
 `next/font/google`). In Vite/other setups load the fonts in HTML instead.
+Fonts load at runtime from Google Fonts; the site itself also bundles
+Inter + Newsreader (see `site/fonts/`).
 
-Optional post-processing (Modern/Mono themes): see
-`components/evangelion/post/post-layer.tsx`; requires `vgpu`.
+## Site assets (under site/)
 
-## License
-
-MIT. See https://www.ff.bio/ui/evangelion and the in-file headers
-(`License: MIT`).
+Fetched from the ff.bio site at mirror time: homepage + installation docs
+(HTML), site icons (`icon.svg`, `icon-512.png`, `icon-32.png`,
+`apple-touch-icon.png`, `favicon.ico`) and bundled fonts
+(`5f402…woff2` = Newsreader, `83afe…woff2` = Inter, `9433d1…woff2` = Newsreader).
